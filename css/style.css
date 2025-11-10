@@ -1,0 +1,143 @@
+:root {
+    --primary-color: #0d253f;
+    --secondary-color: #01b4e4;
+    --tertiary-color: #90cea1;
+    --background-color: #f8f9fa;
+    --card-background: #ffffff;
+    --text-color: #333;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+}
+/* ================================================================================================================================== */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+/* Header ve Arama */
+header {
+    background-color: var(--primary-color);
+    padding: 1rem 0;
+}
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    text-decoration: none;
+}
+#search-form {
+    display: flex;
+}
+#search-input {
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 20px 0 0 20px;
+    font-size: 1rem;
+}
+    #search-form button {
+        padding: 0.5rem 1rem;
+        border: none;
+        background-color: var(--secondary-color);
+        color: white;
+        font-weight: 600;
+        border-radius: 0 20px 20px 0;
+        cursor: pointer;
+    }
+/* ================================================================================================================================== */
+main {
+    padding: 2rem 0;
+}
+/* Yükleme Animasyonu */
+.loader {
+    font-size: 1.5rem;
+    text-align: center;
+    padding: 3rem;
+}
+/* Film Gridi - Ana Sayfa ve Arama */
+.page-title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+}
+.movie-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+}
+.movie-card {
+    background-color: var(--card-background);
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-color);
+    transition: transform 0.3s;
+}
+    .movie-card:hover {
+        transform: translateY(-5px);
+    }
+    .movie-card img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+.movie-card-body {
+    padding: 1rem;
+}
+    .movie-card-body h3 {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+    .movie-card-body p {
+        font-size: 0.9rem;
+        color: #666;
+    }
+
+/* ================================================================================================================================== */
+/* Film Detay Sayfası */
+.movie-details {
+    display: flex;
+    gap: 2rem;
+}
+.details-poster img {
+    width: 300px;
+    border-radius: 10px;
+}
+.details-info .rating {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--secondary-color);
+    margin-bottom: 1rem;
+}
+.details-info h3 {
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+/* ================================================================================================================================== */
+/* Responsive */
+@media (max-width: 768px) {
+    .movie-details {
+        flex-direction: column;
+    }
+    .details-poster img {
+        width: 100%;
+        max-width: 400px;
+    }
+    header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+}
+/* ================================================================================================================================== */
